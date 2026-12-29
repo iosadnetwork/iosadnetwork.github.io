@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKAdNetwork ID cleaner and plist export | iosadnetwork</title>
+<meta name="description" content="Paste SKAdNetwork IDs in any format. Clean them, remove duplicates, compare two lists and export plist XML, JSON or CSV.">
+<link rel="canonical" href="https://iosadnetwork.github.io/">
+<meta property="og:title" content="SKAdNetwork ID cleaner and plist export">
+<meta property="og:description" content="Extract, check, compare and export SKAdNetworkItems.">
+<meta property="og:url" content="https://iosadnetwork.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M4 7h24M4 14h24M4 21h13' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M20 23l3 3 6-7' stroke='%238c1238' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Clean up SKAdNetwork IDs</h1><p>Paste an Info.plist, a network's JSON, a CSV or loose text, in any mix.</p></header>
+<main>
+<div class="in">
+  <div><label for="a">List A</label><textarea id="a" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><p id="na" class="tally" role="status"></p><ul id="ia" class="issues"></ul></div>
+  <div><label for="b">List B, optional, to compare</label><textarea id="b" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><p id="nb" class="tally" role="status"></p><ul id="ib" class="issues"></ul></div>
+</div>
+<div class="acts"><button type="button" id="sample">Load an example</button><button type="button" id="clear">Clear both</button></div>
+<section class="out" aria-labelledby="oh">
+  <div class="opts"><h2 id="oh">Export</h2>
+    <div><label for="which">IDs to include</label><select id="which"></select></div>
+    <div><label for="format">Format</label><select id="format"><option value="xml">plist XML, key and array</option><option value="plist">Whole plist file</option><option value="json">JSON, SKAdNetworkItems</option><option value="list">JSON, list of IDs</option><option value="csv">CSV</option></select></div>
+    <label class="check"><input type="checkbox" id="sort" checked> Sort A to Z</label>
+    <div class="acts"><button type="button" id="copy" class="main">Copy</button><button type="button" id="save">Download</button></div>
+    <p id="summary" role="status"></p>
+  </div>
+  <div class="code"><label for="result">Result</label><textarea id="result" rows="18" readonly spellcheck="false"></textarea></div>
+</section>
+<section class="help"><h2>What it checks</h2>
+<ul><li>IDs are changed to lowercase. <a href="https://developer.apple.com/documentation/storekit/configuring-a-source-app">Apple's documentation</a> says other IDs are not recognized.</li>
+<li>An ID with no <code>.skadnetwork</code> ending gets one when it sits alone on a line or under a known key.</li>
+<li>IDs that don't have 10 characters before the dot are kept but flagged, as a sign of a copy error.</li>
+<li>IDs inside XML comments are left out.</li></ul>
+<p>This page can't tell you which network owns an ID, or whether the ID is current. Get IDs from each ad network. Your lists stay in this browser tab.</p></section>
+</main>
+<footer><p>Independent project, not affiliated with Apple or any ad network. SKAdNetwork is an Apple framework.</p><p>Open source under MIT. <a href="https://github.com/iosadnetwork/iosadnetwork.github.io">Code and issues on GitHub</a></p></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
