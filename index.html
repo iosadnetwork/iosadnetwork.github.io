@@ -11,8 +11,16 @@
 <meta property="og:url" content="https://iosadnetwork.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M4 7h24M4 14h24M4 21h13' stroke='%23111' stroke-width='3'/%3E%3Cpath d='M20 23l3 3 6-7' stroke='%238c1238' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="guide.css">
+<script src="guide.js" defer></script>
 </head>
 <body>
+<!-- guide:bar -->
+<div class="gd-bar" role="navigation" aria-label="About this site">
+<p><strong>iosadnetwork</strong> <span>Merge messy lists of SKAdNetwork IDs into one your app can use.</span></p>
+<div><button type="button" data-goto="gd-what">What it is</button><button type="button" data-goto="gd-how">How it works</button><button type="button" data-goto="gd-examples">Examples</button><button type="button" data-goto="gd-questions">Questions</button><a href="https://github.com/iosadnetwork/iosadnetwork.github.io">GitHub</a></div>
+</div>
+<!-- /guide:bar -->
 <header><h1>Clean up SKAdNetwork IDs</h1><p>Paste an Info.plist, a network's JSON, a CSV or loose text, in any mix.</p></header>
 <main>
 <div class="in">
@@ -37,6 +45,41 @@
 <li>IDs inside XML comments are left out.</li></ul>
 <p>This page can't tell you which network owns an ID, or whether the ID is current. Get IDs from each ad network. Your lists stay in this browser tab.</p></section>
 </main>
+<!-- guide -->
+<div class="gd" role="region" aria-label="Guide">
+<div class="gd-sec" id="gd-what" tabindex="-1"><h2>What is a SKAdNetwork ID?</h2><div>
+<p class="gd-lead">SKAdNetwork is Apple’s way for ad networks to learn that an ad led to an app install without identifying the person. For it to work, an app that shows ads must list the ID of each ad network in its <code>Info.plist</code> file. The IDs look like <code>example100.skadnetwork</code>.</p>
+<p>Networks publish their lists in different shapes, such as XML, JSON or a web page, and the same IDs turn up again and again. Paste it all here in one go. You get one clean list, a note about everything that was changed or left out, and an export you can put in your project.</p>
+<h3>Who it’s for</h3>
+<ul><li>iOS developers who show ads</li><li>Teams adding a new ad partner</li><li>Anyone checking why an install isn’t credited</li></ul></div></div>
+<div class="gd-sec" id="gd-how" tabindex="-1"><h2>How it works</h2>
+<ol><li><h3>Paste a list</h3><p>XML, JSON, CSV or plain text all work, even mixed together.</p></li>
+<li><h3>Compare, if you like</h3><p>Put your app’s current list in B to see which IDs it is missing.</p></li>
+<li><h3>Read the notes</h3><p>Duplicates, capital letters and odd-looking IDs are explained one by one.</p></li>
+<li><h3>Export</h3><p>Choose plist XML, a whole plist file, JSON or CSV, then copy it into your project.</p></li></ol></div>
+<div class="gd-sec" id="gd-examples" tabindex="-1"><h2>Examples</h2><div class="gd-exs">
+<div class="gd-ex"><h3>Four lines become three IDs</h3><p class="gd-l">You enter</p><pre tabindex="0">Example100.SKAdNetwork
+example100.skadnetwork
+example200
+abc.skadnetwork</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">example100.skadnetwork
+example200.skadnetwork
+abc.skadnetwork (flagged as short)</pre><p>One duplicate merged, one set to lowercase, one missing ending added.</p></div>
+<div class="gd-ex"><h3>What goes into Info.plist</h3><p class="gd-l">You enter</p><pre tabindex="0">example100.skadnetwork</pre><p class="gd-l">You get</p><pre class="gd-out" tabindex="0">&lt;key&gt;SKAdNetworkItems&lt;/key&gt;
+&lt;array&gt;
+  &lt;dict&gt;
+    &lt;key&gt;SKAdNetworkIdentifier&lt;/key&gt;
+    &lt;string&gt;example100.skadnetwork&lt;/string&gt;
+  &lt;/dict&gt;
+&lt;/array&gt;</pre></div></div></div>
+<div class="gd-sec" id="gd-questions" tabindex="-1"><h2>Questions</h2><div>
+<h3>Where do I get the IDs?</h3>
+<p>From each ad network’s own documentation. This page has no built-in list and can’t tell which network an ID belongs to.</p>
+<h3>Do capital letters matter?</h3>
+<p>Yes. Apple’s documentation asks for lowercase IDs, so the page converts them.</p>
+<h3>Is a flagged ID wrong?</h3>
+<p>Not necessarily. Most IDs have 10 characters before the dot, so a different length is a hint to check your copy. It stays in the list.</p></div></div>
+</div>
+<!-- /guide -->
 <footer><p>Independent project, not affiliated with Apple or any ad network. SKAdNetwork is an Apple framework.</p><p>Open source under MIT. <a href="https://github.com/iosadnetwork/iosadnetwork.github.io">Code and issues on GitHub</a></p></footer>
 <script type="module" src="app.js"></script>
 </body>
